@@ -1,0 +1,349 @@
+//1.Move All Zeros to End
+
+arr = [0, 1, 0, 3, 12]
+
+j = 0
+
+for i in range(len(arr)):
+    if arr[i] != 0:
+        arr[j] = arr[i]
+        j += 1
+
+while j < len(arr):
+    arr[j] = 0
+    j += 1
+
+print(arr)
+
+2.Frequency of Element
+arr = [1, 2, 3, 2, 1, 1, 4, 3]
+
+freq = {}
+
+for i in arr:
+    if i in freq:
+        freq[i] += 1
+    else:
+        freq[i] = 1
+
+for key, value in freq.items():
+    print(key, "appears", value, "times")
+3.To find duplicate element:
+arr = list(map(int, input().split()))
+seen = set()
+for i in arr:
+    if i in seen:
+        print(i)
+    else:
+        seen.add(i)
+ 4.merege two sorted:
+ a = list(map(int, input().split()))
+b = list(map(int, input().split()))
+
+i = 0
+j = 0
+c = []
+
+while i < len(a) and j < len(b):
+    if a[i] < b[j]:
+        c.append(a[i])
+        i += 1
+    else:
+        c.append(b[j])
+        j += 1
+
+c.extend(a[i:])
+c.extend(b[j:])
+
+print(c)
+5.equilibrium index:
+arr = list(map(int, input().split()))
+
+for i in range(len(arr)):
+    left = sum(arr[:i])
+    right = sum(arr[i+1:])
+
+    if left == right:
+        print(i)
+        break
+else:
+    print(-1)
+6. Longest Consecutive Sequence:
+arr = list(map(int, input().split()))
+
+s = set(arr)
+longest = 0
+
+for i in s:
+    if i - 1 not in s:
+        count = 1
+        n = i
+
+        while n + 1 in s:
+            n += 1
+            count += 1
+
+        longest = max(longest, count)
+
+print(longest)
+7.stock buy and sell:
+prices = list(map(int, input().split()))
+min_price = prices[0]
+profit = 0
+for i in prices:
+    if i < min_price:
+        min_price = i
+
+    elif i - min_price > profit:
+        profit = i - min_price
+print(profit)
+8.four sums:
+arr = list(map(int, input().split()))
+target = int(input())
+
+arr.sort()
+result = []
+
+for i in range(len(arr)):
+    for j in range(i+1, len(arr)):
+        for k in range(j+1, len(arr)):
+            for l in range(k+1, len(arr)):
+                if arr[i] + arr[j] + arr[k] + arr[l] == target:
+                    temp = [arr[i], arr[j], arr[k], arr[l]]
+
+                    if temp not in result:
+                        result.append(temp)
+
+print(result)
+                        "STRING PROGRAMS"
+9.character frequency:
+
+s = "programming"
+
+freq = {}
+
+for i in s:
+    if i in freq:
+        freq[i] += 1
+    else:
+        freq[i] = 1
+for key, value in freq.items():
+    print(key, "appears", value, "times")
+
+10.. First Repeating Character in a String  
+
+s = "programming"
+
+seen = []
+
+for i in s:
+    if i in seen:
+        print("First repeating character:", i)
+        break
+    else:
+        seen.append(i)
+11. Check Anagram
+
+s1 = "listen"
+s2 = "silent"
+
+if sorted(s1) == sorted(s2):
+    print("Both strings are Anagrams")
+else:
+    print("Not Anagrams")
+12.shorteset word
+
+s = "Python is easy to learn"
+
+words = s.split()
+
+shortest = words[0]
+
+for i in words:
+    if len(i) < len(shortest):
+        shortest = i
+
+print("Shortest word:", shortest)
+13.Remove spaces
+a=input()
+d=''
+for i in a:
+   if i!='':
+   d+=i
+print(d) 
+14.String Compression:
+s = input()
+
+result = ""
+count = 1
+
+for i in range(len(s)):
+    if i < len(s)-1 and s[i] == s[i+1]:
+        count += 1
+    else:
+        result += s[i] + str(count)
+        count = 1
+
+print(result)
+15.check isomorphic:
+s = input()
+t = input()
+
+if len(s) != len(t):
+    print(False)
+else:
+    d = {}
+    d2 = {}
+    flag = True
+
+    for i in range(len(s)):
+        if s[i] in d and d[s[i]] != t[i]:
+            flag = False
+            break
+
+        if t[i] in d2 and d2[t[i]] != s[i]:
+            flag = False
+            break
+
+        d[s[i]] = t[i]
+        d2[t[i]] = s[i]
+
+    print(flag)
+
+16.String to int:
+s = input()
+
+num = int(s)
+
+print(num)
+print(type(num))
+17.Extract int from String:
+s = input()
+
+result = ""
+
+for i in s:
+    if i.isdigit():
+        result += i
+
+if result:
+    print(int(result))
+else:
+    print("No integer found")
+18.Integer to Roman:
+num = int(input())
+
+values = [1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1]
+
+symbols = ["M", "CM", "D", "CD", "C", "XC", "L", "XL", "X", "IX", "V", "IV", "I"]
+
+result = ""
+
+for i in range(len(values)):
+    while num >= values[i]:
+        result += symbols[i]
+        num -= values[i]
+
+print(result)
+                            "Pattern Programs"
+19.pascal's triangle:
+
+n = int(input("Enter number of rows: "))
+
+for i in range(n):
+    num = 1
+
+    for j in range(i + 1):
+        print(num, end=" ")
+        num = num * (i - j) // (j + 1)
+
+    print()
+20.butterfly pattern:
+n = int(input("Enter rows: "))
+
+for i in range(1, n+1):
+    print("*" * i + " " * (2*(n-i)) + "*" * i)
+
+for i in range(n-1, 0, -1):
+    print("*" * i + " " * (2*(n-i)) + "*" * i)
+    21. Magic Square:
+    n = int(input("Enter size: "))
+
+a = []
+
+for i in range(n):
+    row = list(map(int, input().split()))
+    a.append(row)
+
+total = sum(a[0])
+magic = True
+
+# Check rows
+for i in range(n):
+    if sum(a[i]) != total:
+        magic = False
+
+# Check columns
+for j in range(n):
+    s = 0
+    for i in range(n):
+        s += a[i][j]
+
+    if s != total:
+        magic = False
+
+# Check diagonals
+d1 = 0
+d2 = 0
+
+for i in range(n):
+    d1 += a[i][i]
+    d2 += a[i][n-1-i]
+
+if d1 != total or d2 != total:
+    magic = False
+
+if magic:
+    print("Magic Square")
+else:
+    print("Not Magic Square")
+ 22. Menu-Driven String Operations:
+ s = input("Enter string: ")
+
+print("1. Uppercase")
+print("2. Lowercase")
+print("3. Reverse")
+print("4. Length")
+print("5. Count vowels")
+print("6. Palindrome")
+
+choice = int(input("Enter choice: "))
+
+match choice:
+    case 1:
+        print(s.upper())
+
+    case 2:
+        print(s.lower())
+
+    case 3:
+        print(s[::-1])
+
+    case 4:
+        print(len(s))
+
+    case 5:
+        count = 0
+        for i in s:
+            if i in "aeiouAEIOU":
+                count += 1
+        print(count)
+
+    case 6:
+        if s == s[::-1]:
+            print("Palindrome")
+        else:
+            print("Not Palindrome")
+
+    case _:
+        print("Invalid choice")
