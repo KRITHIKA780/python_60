@@ -35,3 +35,14 @@ n=len(arr)+1
 for i in range(1,n):
    if i not in arr:
      print("missing number:",i)
+   5.maximum difference:
+   arr=list(map(int,input().split()))
+   small=arr[0]
+   max_diff=0
+   for i in range(1,len(arr)):
+       diff=arr[i]-small
+       if diff>max_diff:
+          max_diff=diff
+       if arr[i] <small:
+           small=arr[i]
+  print(max_diff)         
