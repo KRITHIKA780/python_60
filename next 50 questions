@@ -20,3 +20,12 @@ for i in arr:
         result.append(i)
 
 print(result)
+3.Rotate array right
+arr=list(map(int,input().split()))
+k=int(input())
+n=len(arr)
+k=k%n
+for i in range (k):
+    x=arr.pop()
+    arr.insert(0,x)
+print(arr)
