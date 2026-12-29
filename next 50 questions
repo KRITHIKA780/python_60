@@ -10,3 +10,13 @@ else:
     print("Second Largest:", arr[-2])
     print("Second Smallest:", arr[1])
     
+2.to remove duplicates:
+arr = list(map(int, input().split()))
+
+result = []
+
+for i in arr:
+    if i not in result:
+        result.append(i)
+
+print(result)
