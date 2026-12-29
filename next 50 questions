@@ -1,0 +1,12 @@
+1.second smallest and second largest in an array:
+arr = list(map(int, input().split()))
+
+arr = list(set(arr))
+arr.sort()
+
+if len(arr) < 2:
+    print("Second largest and smallest do not exist")
+else:
+    print("Second Largest:", arr[-2])
+    print("Second Smallest:", arr[1])
+    
