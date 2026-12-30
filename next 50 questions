@@ -88,3 +88,9 @@ for i in s:
      break
 else:
   print("non first repeating character found")
+  12.longest word in the sentence:
+  s=input()
+  word=s.split()
+  longest=max(word)
+  print(longest)
+  13.palindrome word in the sentence:
