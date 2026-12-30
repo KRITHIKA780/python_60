@@ -80,3 +80,11 @@ for i in words:
     result.append(i[::-1])
 
 print(" ".join(result))
+11.first non-repeating character"
+s=input()
+for i in s:
+  if s.count(i)==1:
+     print(i)
+     break
+else:
+  print("non first repeating character found")
