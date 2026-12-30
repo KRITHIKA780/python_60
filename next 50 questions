@@ -94,3 +94,9 @@ else:
   longest=max(word)
   print(longest)
   13.palindrome word in the sentence:
+  s=input()
+  word=s.split()
+  for i in word:
+     if i==i[::-1]:
+        print(i)
+  14      
