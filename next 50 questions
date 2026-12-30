@@ -46,7 +46,7 @@ for i in range(1,n):
        if arr[i] <small:
            small=arr[i]
   print(max_diff) 
-  5.maximum sunarray sum
+  6.maximum sunarray sum
   arr=list(map(int,input().split()))
 max_sum=arr[0]
 for i in range(len(arr)):
@@ -55,3 +55,28 @@ for i in range(len(arr)):
         if total>max_sum:
             max_sum=total
 print(max_sum) 
+7.maximum subarray product:
+arr = list(map(int, input().split()))
+
+max_product = arr[0]
+
+for i in range(len(arr)):
+    product = 1
+
+    for j in range(i, len(arr)):
+        product = product * arr[j]
+
+        if product > max_product:
+            max_product = product
+
+print("Maximum Product:", max_product)
+10.reverse words in the sentence:
+s = input("Enter a sentence: ")
+
+words = s.split()
+result = []
+
+for i in words:
+    result.append(i[::-1])
+
+print(" ".join(result))
