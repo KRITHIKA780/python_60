@@ -81,7 +81,17 @@ print("Maximum Product:", max_product)
       print(arr[i],"->",greatest)  
 9.median of the two sorted array:
 
-
+arr=[1,2,3]
+srr=[4,5,6]
+s=arr+srr
+s.sort()
+n=len(s)
+if n%2==0:
+    median=(s[n//2-1]+s[n//2])/2
+else:
+    median=s[n//2]
+print(median)    
+  
 
 
 
